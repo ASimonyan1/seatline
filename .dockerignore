@@ -1,0 +1,8 @@
+*
+!requirements*.txt
+!alembic.ini
+!migrations/
+!seatline/
+!tests/
+!pyproject.toml
+**/__pycache__

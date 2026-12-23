@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f6fa">
+  <title>Seatline — Выбор мест</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/static/style.css">
+  <script defer src="/static/app.js"></script>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <svg width="35" height="35" viewBox="0 0 36 36" aria-hidden="true">
+        <rect width="36" height="36" fill="#4354dd" rx="10"/>
+        <path d="M27 8H16a5 5 0 1 0 0 10h4a5 5 0 1 1 0 10H9" stroke="white" fill="none" stroke-width="4.3"/>
+        <circle cx="7" cy="21" r="2" fill="#ffd675"/><circle cx="29" cy="15" r="2" fill="#ffd675"/>
+      </svg>Seatline
+    </div>
+    <button id="about" aria-haspopup="dialog">Как работает демо?</button>
+    <div id="viewers" role="group" aria-label="Сменить зрителя">
+      <button aria-pressed="true">Зритель 1</button>
+      <button aria-pressed="false">Зритель 2</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="poster" aria-labelledby="title">
+      <svg viewBox="0 0 700 180" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+        <defs>
+          <pattern id="stripes" width="13" height="4" patternUnits="userSpaceOnUse" patternTransform="skewX(-31)">
+            <path d="M2 0V4" stroke="#9698ff" stroke-width="4"/>
+          </pattern>
+          <g id="band" fill="none" stroke="#676694">
+            <circle r="82"/><circle r="86"/><circle r="90"/><circle r="94"/><circle r="98"/><circle r="102"/>
+          </g>
+          <linearGradient id="light" x1="0" x2="1" y1="0" y2="1">
+            <stop stop-color="#fff" stop-opacity=".1"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <circle cx="595" cy="50" r="300" fill="#4a4fd9"/>
+        <rect x="30" y="-10" width="325" height="220" fill="url(#stripes)" opacity=".7"/>
+        <circle cx="667" cy="217" r="185" fill="#ff8661"/>
+        <g transform="translate(431 99)">
+          <circle r="190" fill="#13152b"/>
+          <use href="#band"/><use href="#band" transform="scale(1.33)"/><use href="#band" transform="scale(1.77)"/>
+          <path d="M0 0L-190 -36L-190 -90L-85 -170ZM0 0L180 130L190 30Z" fill="url(#light)"/>
+          <circle r="69" fill="#ff7850"/>
+          <path d="M-69 0a69 69 0 0 1 138 0" fill="#ffc966"/>
+          <circle r="17" fill="none" stroke="#17172d" stroke-width="1.5"/>
+          <circle r="7" fill="#17172d"/>
+          <path d="M-28 29h56m-47 6h38M-22 -32h44" stroke="#17172d" stroke-width="2"/>
+        </g>
+        <g transform="translate(9 -6) rotate(-17 603 103)">
+          <path d="M672 -70V69Q672 102 640 102H535" stroke="#9798eb" stroke-width="14" fill="none"/>
+          <path d="M672 -70V69Q672 102 640 102H535" stroke="#e1e3ff" stroke-width="7" fill="none"/>
+          <rect x="525" y="89" width="51" height="26" rx="3" fill="#ff8053"/>
+          <path d="M563 96v12" stroke="#202040" stroke-width="4"/>
+        </g>
+      </svg>
+      <div class="event">
+        <div class="category">Концерт</div>
+        <h1 id="title">Загрузка…</h1>
+        <div class="info"><time id="date"></time><span id="venue"></span></div>
+      </div>
+    </section>
+
+    <div class="panels">
+      <section class="hall" aria-labelledby="map-title">
+        <div class="row"><h2 id="map-title">Схема зала</h2><span id="sync">Подключение…</span></div>
+        <div class="plan">
+          <div class="stage">Сцена</div>
+          <div id="seats" role="group" aria-label="Выбор мест"></div>
+        </div>
+        <div class="legend">
+          <span><i class="selected"></i>Выбрано</span>
+          <span><i class="held"></i>В брони</span>
+          <span><i class="sold"></i>Занято</span>
+        </div>
+      </section>
+
+      <section class="ticket" aria-labelledby="ticket-title">
+        <h2 id="ticket-title">Ваши места</h2>
+        <div id="details"></div>
+        <div id="notice" role="status"></div>
+        <div class="actions">
+          <div class="row bill">Итого <strong id="total">0 ₽</strong></div>
+          <button id="primary" disabled>Забронировать</button>
+          <button id="secondary" hidden>Отменить бронь</button>
+          <small id="hint"></small>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer><span>Seatline · Демо без оплаты</span><a href="/docs">Документация API ↗</a></footer>
+  <dialog aria-labelledby="guide">
+    <h2 id="guide">Два зрителя, одно место</h2>
+    <p>Выберите одно и то же место у обоих зрителей, переключаясь между ними вверху страницы. У каждого своя корзина, а схема зала общая.</p>
+    <p>Забронируйте место от имени первого зрителя. Попробуйте занять его от имени второго — сервер отклонит заявку целиком, даже если остальные места свободны.</p>
+    <p>Отмените бронь или дождитесь конца отсчёта. Теперь второй зритель может попробовать снова. После подтверждения место останется занятым. Реальных билетов и платежей нет.</p>
+    <form method="dialog"><button>Понятно</button></form>
+  </dialog>
+</body>
+</html>

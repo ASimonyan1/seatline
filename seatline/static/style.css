@@ -1,0 +1,112 @@
+:root {
+  font: 15px/1.45 "Segoe UI", Arial, sans-serif;
+  --ink: #191b35;
+  --muted: #656a82;
+  --line: #e0e2ed;
+  --blue: #4354dd;
+  color: var(--ink);
+  background: #f5f6fa;
+  font-variant-numeric: tabular-nums;
+}
+* { box-sizing: border-box }
+body { margin: auto; width: min(1120px,94%) }
+h1,h2,p { margin: 0 }
+h2 { font-size: 22px; letter-spacing: -.6px }
+button,a { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; padding: 0 }
+button:disabled { cursor: default }
+button:focus-visible, a:focus-visible { outline: 3px solid #303bb1; outline-offset: 3px }
+button { font-weight: 600 }
+header,footer,.row,.legend,.info,.brand,#viewers,.legend span,.tier { display: flex; align-items: center }
+header { padding: 20px 0; gap: 24px }
+.brand { font: bold 26px Arial,sans-serif; letter-spacing: -1.3px; gap: 9px; margin-right: auto }
+#about,footer { font-size: 14px; color: var(--muted) }
+#about:hover,a:hover { color: var(--blue); text-decoration: underline }
+#viewers { border-radius: 12px; background: #e9ebf4; padding: 4px }
+#viewers button { padding: 7px 16px; border-radius: 9px; font-size: 14px; color: var(--muted) }
+#viewers [aria-pressed=true] { color: var(--blue); background: white; box-shadow: 0 1px 5px #13153618 }
+.poster { position: relative; overflow: hidden; background: #17172d; border-radius: 22px; color: #fff }
+.poster svg { position: absolute; right: 0; top: 0; height: 100%; width: 66%; mask-image: linear-gradient(90deg,transparent,#000 36%) }
+.event { padding: 26px 36px 30px; position: relative }
+.category { color: #ffc966; text-transform: uppercase; letter-spacing: .2em; font-weight: 700; font-size: 12px }
+h1 { margin: 6px 0 14px; letter-spacing: -.04em; font: bold clamp(36px,4.7vw,56px)/1.1 Arial,sans-serif }
+.info { gap: 14px; font-size: 16px; color: #f1f0ff; font-weight: 500 }
+.info span { border-left: 1px solid #88889a; padding-left: 14px }
+.panels { display: grid; grid-template-columns: 2.08fr 1fr; gap: 20px; margin-top: 20px }
+.panels>section,dialog { background: white; border: 1px solid var(--line); padding: 24px 28px; border-radius: 22px; box-shadow: 0 3px 8px #191b3503 }
+.row,footer { justify-content: space-between }
+#sync { font-size: 13px; color: var(--muted) }
+#sync::before { content: ''; display:inline-block; width: 7px; height: 7px; border-radius: 50%; background: #c9cbd7; margin-right: 7px; vertical-align: 2px }
+#sync.live::before { background: #17a783 }
+.plan { width: min(100%,500px); margin: 22px auto 0 }
+.stage { margin: auto; text-align:center; width: 92%; color: var(--muted); font-weight: 600; letter-spacing: .23em; text-transform: uppercase; font-size: 11px; position: relative; isolation:isolate; padding-top: 10px; overflow:hidden }
+.stage::before { content:''; position:absolute; inset:0 -4% -24px; z-index:-1; border-radius:50%; border-top: 3px solid #aeb3cc; background:linear-gradient(#e9ebf5,transparent 50%) }
+#seats { display:grid; grid-template-columns: .6fr repeat(5,1fr) .45fr repeat(5,1fr) .6fr; gap: 9px; margin: 16px auto 28px; text-align:center; align-items:center; font-size: 13px; color:var(--muted); font-weight:600 }
+#seats button { aspect-ratio: 1.12; width: 100%; position: relative; border-radius: 30% 30% 20% 20%; box-shadow: inset 0 -3px #11133712 }
+#seats button:enabled:hover { transform: translateY(-2px); outline: 2px solid var(--ink); outline-offset: 1px }
+.tier0 { background:#6875ea }
+.tier1 { background:#ff986e }
+.tier2 { background:#50c3af }
+.held { background:repeating-linear-gradient(-50deg,#d0d4e5 0 3px,#f2f3f8 3px 6px) }
+.sold { background:#d8dbe5 }
+.selected { background:var(--ink); color:white; position:relative }
+.selected::after { content:''; position:absolute; top: 40%; left:50%; width:31%; height:16%; border:solid white; border-width:0 0 2px 2px; transform:translate(-50%,-50%) rotate(-45deg) }
+#seats .conflict { background:#b42b4a; color:white }
+.legend { justify-content:center; gap:22px; color:var(--muted); font-size:13px }
+.legend span,.tier { gap: 8px }
+i { display: inline-block; width: 16px; height: 15px; border-radius:5px 5px 3px 3px }
+.ticket { display:flex; flex-direction:column }
+#details { margin: 5px 0 12px; color:var(--muted) }
+#details p { margin-bottom:16px; font-size:14px }
+#details .row { padding: 10px 0; gap:8px; color: var(--ink) }
+#details .row+.row { border-top:1px solid #eef0f5 }
+#details strong { white-space:nowrap; font-size:16px }
+.tier { flex-wrap:wrap }
+#notice:not(:empty) { font-size:14px; padding:10px 12px; color:#92243f; background:#fff1f4; border-radius:10px; margin-bottom:14px }
+.actions { margin-top:auto; border-top:1px dashed #cfd3e1; padding-top:16px }
+.bill { font-weight:600; margin-bottom:14px }
+.bill strong { font-size:26px; letter-spacing:-1px }
+#primary,dialog button { width:100%; padding:14px; background:var(--blue); color:white; font-size:16px; border-radius:12px }
+#primary:hover:enabled,dialog button:hover { background:#323fc1 }
+#primary:disabled { background:#e9ebf4; color:#757b93 }
+#secondary { width:100%; padding:12px 0 0; color:var(--blue) }
+#hint { display:block; margin-top:12px; text-align:center; font-size:13px; color:var(--muted) }
+#clock { display:block; font-size:32px; color:var(--blue); font-weight:700 }
+footer { padding:18px 4px 24px }
+dialog { width:min(440px,92%); color:inherit }
+dialog::backdrop { background:#191b3566 }
+dialog p { margin:16px 0 }
+@media (max-width:970px) {
+  .panels { gap:12px; grid-template-columns:1.75fr 1fr }
+  .panels>section { padding:20px }
+  #seats { gap:7px }
+  .poster svg { width:60%; mask-image:linear-gradient(90deg,transparent,#000 46%) }
+}
+@media (max-width:760px) {
+  body { width:min(94%,560px) }
+  header { flex-wrap:wrap; gap:12px; padding:14px 0 }
+  .brand { font-size:23px }
+  #viewers { width:100% }
+  #viewers button { flex:1 }
+  .panels { grid-template-columns:1fr; margin-top:12px }
+  .panels>section,.poster { border-radius:16px }
+  .panels>section,.event { padding:16px }
+  .poster svg { width:430px; right:-100px; mask-image:linear-gradient(90deg,transparent 36%,#000 61%) }
+  .info { align-items:flex-start; flex-direction:column; gap:1px; font-size:14px }
+  .info span { padding:0; border:0 }
+  h1 { font-size:clamp(28px,7vw,40px); margin-bottom:8px }
+  .plan { margin-top:14px }
+  #seats { margin:10px auto 18px; font-size:12px; gap:clamp(3px,1vw,7px) }
+  #seats button { aspect-ratio:.96 }
+  .legend { gap:14px; font-size:12px }
+  h2 { font-size:19px }
+  #sync,footer { font-size:12px }
+  #details .row { padding:6px 0 }
+  #details p { margin-bottom:8px }
+}
+@media (max-width:415px) {
+  .poster svg { right:-147px }
+  .panels>section { padding:13px }
+  .legend { gap:9px }
+  .legend span { gap:5px }
+  .legend i { width:14px; height:14px }
+}

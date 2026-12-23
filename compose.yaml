@@ -1,0 +1,40 @@
+x-api: &api
+  environment:
+    DATABASE_URL: postgresql+asyncpg://seatline:local_demo@db:5432/seatline
+  depends_on:
+    db:
+      condition: service_healthy
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: seatline
+      POSTGRES_USER: seatline
+      POSTGRES_PASSWORD: local_demo
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "seatline", "-d", "seatline"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+  api:
+    <<: *api
+    build:
+      context: .
+      target: app
+    ports:
+      - "127.0.0.1:8000:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/api/show', timeout=2)"]
+      interval: 4s
+      timeout: 3s
+      retries: 15
+  checks:
+    <<: *api
+    profiles: [test]
+    build:
+      context: .
+      target: checks
+volumes:
+  pgdata:

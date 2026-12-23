@@ -1,0 +1,22 @@
+name: Seatline
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build, migrate and wait for the seat map
+        run: docker compose up --build --wait --wait-timeout 90
+      - name: Check HTTP entry points
+        run: |
+          curl -fsS http://localhost:8000/ | grep -q 'Seatline'
+          curl -fsS http://localhost:8000/api/show | jq -e '(.seats | length) == 60'
+      - name: Lint and test with PostgreSQL
+        run: docker compose run --build --rm checks
+      - if: failure()
+        run: docker compose logs --tail 80
